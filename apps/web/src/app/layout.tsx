@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "../index.css";
 import Header from "@/components/header";
 import Providers from "@/components/providers";
-import "@fontsource/barlow-condensed/latin-400.css";
-import "@fontsource/barlow-condensed/latin-500.css";
-import "@fontsource/barlow-condensed/latin-600.css";
-import "@fontsource/barlow-condensed/latin-700.css";
+
+const areal = localFont({
+	src: "./ABCArealSuperfamilyVariable.woff2",
+	weight: "400 700",
+	display: "swap",
+	adjustFontFallback: "Arial",
+	variable: "--font-areal",
+});
 
 export const metadata: Metadata = {
 	title: "Rift Calendar · LoL Esports",
@@ -17,7 +22,7 @@ export default function RootLayout({
 	children,
 }: Readonly<{ children: React.ReactNode }>) {
 	return (
-		<html lang="es" suppressHydrationWarning>
+		<html className={areal.variable} lang="es" suppressHydrationWarning>
 			<body className="antialiased">
 				<Providers>
 					<Header />

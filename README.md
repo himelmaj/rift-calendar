@@ -4,6 +4,14 @@ Calendario mensual en español para seguir las competiciones de League of Legend
 
 ## Desarrollo local
 
+### Tipografía
+
+Rift Calendar utiliza ABC Areal de Dinamo Typefaces bajo su licencia gratuita para fuentes, que incluye el uso web. El archivo se obtiene directamente de Dinamo y se conserva fuera de Git. [Descarga oficial de ABC Areal](https://abcdinamo.com/free/areal) · [Condiciones de licencia de Dinamo](https://abcdinamo.com/licenses)
+
+Antes de ejecutar `bun run dev` o `bun run build` en una copia nueva, descarga el paquete desde el formulario oficial y copia `ABCArealSuperfamilyVariable.woff2` a `apps/web/src/app/`. En un despliegue, proporciona el mismo archivo en esa ruta durante la compilación desde almacenamiento privado con acceso autorizado.
+
+### Servicios
+
 Necesitas Bun 1.4.5 y Docker con Compose. Desde la raíz del repositorio, prepara primero la configuración local. Estos comandos de PowerShell conservan los archivos existentes.
 
 ```powershell

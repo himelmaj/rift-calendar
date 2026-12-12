@@ -18,7 +18,6 @@ import {
 	PopoverTitle,
 	PopoverTrigger,
 } from "@clr/ui/components/popover";
-import { Skeleton } from "@clr/ui/components/skeleton";
 import {
 	Select,
 	SelectContent,
@@ -26,6 +25,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@clr/ui/components/select";
+import { Skeleton } from "@clr/ui/components/skeleton";
 import { useQuery } from "@tanstack/react-query";
 import type { inferRouterOutputs } from "@trpc/server";
 import {
@@ -279,7 +279,11 @@ function FilterSelect({
 	return (
 		<div className="rift-filter-label">
 			<span>{label}</span>
-			<Select items={options} value={value} onValueChange={(next) => onChange(next ?? "")}>
+			<Select
+				items={options}
+				value={value}
+				onValueChange={(next) => onChange(next ?? "")}
+			>
 				<SelectTrigger className="rift-select">
 					<SelectValue />
 				</SelectTrigger>
@@ -602,9 +606,14 @@ function CalendarGrid({
 			<div className="rift-calendar-note">
 				<span className="rift-zone">
 					<Globe2 size={15} aria-hidden="true" />
-					<span className="sr-only" id="zone-label">Zona horaria</span>
+					<span className="sr-only" id="zone-label">
+						Zona horaria
+					</span>
 					<Select value={zone} onValueChange={(next) => next && setZone(next)}>
-						<SelectTrigger className="rift-zone-select" aria-labelledby="zone-label">
+						<SelectTrigger
+							className="rift-zone-select"
+							aria-labelledby="zone-label"
+						>
 							<SelectValue />
 						</SelectTrigger>
 						<SelectContent>
@@ -701,13 +710,13 @@ function CalendarAgenda({
 								</span>
 								<span className="rift-agenda-pair">
 									<span className="rift-team-avatar">{home?.code ?? "?"}</span>
-									<span className="truncate">
+									<span className="line-clamp-2 font-semibold wrap-anywhere whitespace-normal">
 										{home?.name ?? "Por confirmar"}
 									</span>
 								</span>
 								<span className="rift-agenda-pair">
 									<span className="rift-team-avatar">{away?.code ?? "?"}</span>
-									<span className="truncate">
+									<span className="line-clamp-2 font-semibold wrap-anywhere whitespace-normal">
 										{away?.name ?? "Por confirmar"}
 									</span>
 								</span>
@@ -778,7 +787,9 @@ export default function Calendar({ initialDay }: { initialDay: string }) {
 	const [view, setView] = useState<View>("all");
 	const [selection, setSelection] = useState<{ month: string; day?: string }>();
 	const [filters, setFilters] = useState<Filters>(emptyFilters);
-	const filteredEmpty = Boolean(filters.region || filters.competitionId || filters.type);
+	const filteredEmpty = Boolean(
+		filters.region || filters.competitionId || filters.type,
+	);
 	const [chosenZone, setZone] = useState("");
 	const localToday = useSyncExternalStore(
 		noSubscription,
@@ -813,13 +824,16 @@ export default function Calendar({ initialDay }: { initialDay: string }) {
 			? "Añade equipos favoritos para ver sus partidos."
 			: filteredEmpty
 				? "Los filtros ocultan los partidos de este día."
-			: "No hay partidos para este día.";
-	const chooseDay = (day: string) =>
-		{
-			setSelection({ month: day.slice(0, 7), day });
-			if (window.matchMedia("(max-width: 42rem)").matches)
-				requestAnimationFrame(() => document.querySelector(".rift-agenda")?.scrollIntoView({ behavior: "smooth", block: "start" }));
-		};
+				: "No hay partidos para este día.";
+	const chooseDay = (day: string) => {
+		setSelection({ month: day.slice(0, 7), day });
+		if (window.matchMedia("(max-width: 42rem)").matches)
+			requestAnimationFrame(() =>
+				document
+					.querySelector(".rift-agenda")
+					?.scrollIntoView({ behavior: "smooth", block: "start" }),
+			);
+	};
 	const changeMonth = (delta: number) =>
 		setSelection({ month: moveMonth(month, delta) });
 	const zones = [

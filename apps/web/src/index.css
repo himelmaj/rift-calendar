@@ -22,8 +22,7 @@
 	--rift-international: #23776b;
 	--rift-offseason: #8a653d;
 	--rift-other-day: #fafafa;
-	--rift-display: "Barlow Condensed", sans-serif;
-	--rift-mono: "Cascadia Mono", Consolas, monospace;
+	--rift-display: var(--font-areal), sans-serif;
 }
 
 .dark {
@@ -52,7 +51,7 @@
 }
 
 @theme inline {
-	--font-sans: "Barlow Condensed", sans-serif;
+	--font-sans: var(--font-areal), sans-serif;
 }
 
 body {
@@ -78,8 +77,6 @@ body {
 }
 .rift-container [data-slot="button"] {
 	border-radius: 0;
-	font-size: 0.82rem;
-	font-weight: 400;
 }
 .rift-container [data-slot="dialog-content"],
 .rift-container [data-slot="popover-content"],
@@ -142,11 +139,11 @@ body {
 	flex-wrap: wrap;
 	align-items: baseline;
 	gap: 0 0.26em;
-	font: 500 clamp(2rem, 3.8vw, 3rem) / 1.1 var(--rift-display);
+	font: 600 clamp(2rem, 3.8vw, 3rem) / 1.1 var(--rift-display);
 }
 .rift-month-year {
 	color: var(--muted-foreground);
-	font: 500 clamp(0.875rem, 1.6vw, 1.25rem) / 1 var(--rift-mono);
+	font: 500 clamp(0.875rem, 1.6vw, 1.25rem) / 1 var(--rift-display);
 }
 .rift-month-navigation {
 	flex: none;
@@ -209,7 +206,7 @@ body {
 }
 .rift-count {
 	color: var(--muted-foreground);
-	font: 600 0.72rem / 1.2 var(--rift-mono);
+	font: 600 0.72rem / 1.2 var(--rift-display);
 }
 .rift-filter-dot {
 	height: 0.37rem;
@@ -245,7 +242,9 @@ body {
 	border-bottom: 1px solid var(--border);
 	background: var(--background);
 	color: var(--muted-foreground);
-	font: 500 0.76rem / 1 "Barlow Condensed", sans-serif;
+	font:
+		500 0.76rem / 1 var(--font-areal),
+		sans-serif;
 }
 .rift-weekdays > span {
 	padding: 0.7rem 0.62rem;
@@ -273,7 +272,8 @@ body {
 	height: 1.95rem;
 	padding: 0;
 	border-radius: 0.15rem;
-	font: 550 0.84rem / 1 var(--rift-mono);
+	font: 550 0.84rem / 1 var(--rift-display);
+	font-variation-settings: "MONO" 100;
 }
 .rift-day[data-outside="true"] .rift-date {
 	color: var(--muted-foreground);
@@ -303,7 +303,7 @@ body {
 	border-inline-start: 0.13rem solid var(--event-color, var(--rift-league));
 	background: transparent;
 	font-size: 0.75rem;
-	font-weight: 650;
+	font-weight: 600;
 }
 @media (min-width: 42.001rem) and (max-width: 72rem) {
 	.rift-match {
@@ -340,7 +340,8 @@ body {
 }
 .rift-match-time {
 	color: var(--muted-foreground);
-	font: 500 0.67rem / 1 var(--rift-mono);
+	flex-shrink: 0;
+	font: 500 0.75rem / 1 var(--rift-display);
 }
 .rift-mobile-marker {
 	display: none;
@@ -385,7 +386,9 @@ body {
 }
 .rift-agenda-heading p {
 	color: var(--muted-foreground);
-	font: 400 0.85rem / 1.3 "Barlow Condensed", sans-serif;
+	font:
+		400 0.85rem / 1.3 var(--font-areal),
+		sans-serif;
 }
 .rift-agenda-heading h2 {
 	display: flex;
@@ -394,7 +397,9 @@ body {
 	margin-top: 0.35rem;
 }
 .rift-agenda-date {
-	font: 500 2.8rem / 0.95 "Barlow Condensed", sans-serif;
+	font:
+		500 2.8rem / 0.95 var(--font-areal),
+		sans-serif;
 }
 .rift-agenda-caption {
 	max-width: 12rem;
@@ -452,7 +457,7 @@ body {
 	white-space: normal;
 }
 .rift-agenda-time {
-	font: 650 0.85rem / 1.1 var(--rift-mono);
+	font: 650 0.85rem / 1.1 var(--rift-display);
 }
 .rift-agenda-pair {
 	width: 100%;
@@ -468,7 +473,16 @@ body {
 	background: transparent;
 	color: var(--secondary-foreground);
 	border: 1px solid var(--border);
-	font: 500 0.72rem / 1 "Barlow Condensed", sans-serif;
+	font:
+		500 0.72rem / 1 var(--font-areal),
+		sans-serif;
+}
+.rift-month-year,
+.rift-count,
+.rift-match-time,
+.rift-agenda-date,
+.rift-agenda-time {
+	font-variation-settings: "MONO" 100;
 }
 .rift-footer {
 	display: flex;
