@@ -121,9 +121,9 @@ export default function EditorialCalendar() {
 	}
 
 	return (
-		<main className="mx-auto w-full max-w-xl px-5 py-12">
-			<div className="bg-card grid gap-6 rounded-xl border p-6 sm:p-8">
-				<h1 className="text-2xl font-semibold tracking-tight text-balance">
+		<main className="mx-auto w-full max-w-xl px-4 py-12">
+			<div className="border-border bg-background grid gap-6 border p-6 sm:p-8">
+				<h1 className="text-xl font-medium tracking-tight text-balance">
 					Carga editorial
 				</h1>
 				{pending && (
@@ -146,7 +146,7 @@ export default function EditorialCalendar() {
 						</p>
 						{files.map(({ name, label }) => (
 							<div key={name} className="grid gap-2">
-								<Label htmlFor={name} className="text-sm">
+								<Label htmlFor={name} className="text-muted-foreground text-xs">
 									{label}
 								</Label>
 								<Input
@@ -154,7 +154,7 @@ export default function EditorialCalendar() {
 									name={name}
 									type="file"
 									accept=".csv,text/csv"
-									className="h-auto rounded-md text-base md:text-base"
+									className="h-auto py-1.5"
 									required={name !== "events.csv"}
 									onChange={reset}
 									disabled={busy}
@@ -163,10 +163,10 @@ export default function EditorialCalendar() {
 						))}
 						{preview && (
 							<div
-								className="grid gap-2 rounded-md border p-3 text-sm"
+								className="border-border bg-muted/40 grid gap-1.5 border p-3.5 text-sm"
 								role="status"
 							>
-								<strong>
+								<strong className="font-medium">
 									{preview.matchCount} series · {preview.teamCount} equipos
 									{preview.eventCount > 0 && ` · ${preview.eventCount} eventos`}
 								</strong>
@@ -185,11 +185,7 @@ export default function EditorialCalendar() {
 								Calendario publicado.
 							</p>
 						)}
-						<Button
-							type="submit"
-							className="rounded-md text-sm"
-							disabled={busy}
-						>
+						<Button type="submit" disabled={busy}>
 							{busy
 								? "Un momento…"
 								: preview
@@ -198,9 +194,14 @@ export default function EditorialCalendar() {
 						</Button>
 					</form>
 				)}
-				<Link href="/" className="text-sm underline underline-offset-4">
-					Volver al calendario
-				</Link>
+				<div className="border-border border-t pt-4">
+					<Link
+						href="/"
+						className="text-muted-foreground hover:text-foreground text-sm underline underline-offset-4 transition-colors"
+					>
+						Volver al calendario
+					</Link>
+				</div>
 			</div>
 		</main>
 	);

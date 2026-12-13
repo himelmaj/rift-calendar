@@ -118,12 +118,11 @@ function CredentialFields({ mode }: { mode: Mode }) {
 		<>
 			{mode === "signUp" && (
 				<div className="grid gap-2">
-					<Label htmlFor="auth-name" className="text-sm">
+					<Label htmlFor="auth-name" className="text-muted-foreground text-xs">
 						Nombre
 					</Label>
 					<Input
 						id="auth-name"
-						className="h-10 rounded-md text-base md:text-base"
 						name="name"
 						autoComplete="name"
 						minLength={2}
@@ -134,12 +133,11 @@ function CredentialFields({ mode }: { mode: Mode }) {
 			)}
 			{mode !== "reset" && (
 				<div className="grid gap-2">
-					<Label htmlFor="auth-email" className="text-sm">
+					<Label htmlFor="auth-email" className="text-muted-foreground text-xs">
 						Correo electrónico
 					</Label>
 					<Input
 						id="auth-email"
-						className="h-10 rounded-md text-base md:text-base"
 						name="email"
 						type="email"
 						autoComplete="email"
@@ -149,12 +147,14 @@ function CredentialFields({ mode }: { mode: Mode }) {
 			)}
 			{mode !== "recover" && (
 				<div className="grid gap-2">
-					<Label htmlFor="auth-password" className="text-sm">
+					<Label
+						htmlFor="auth-password"
+						className="text-muted-foreground text-xs"
+					>
 						Contraseña
 					</Label>
 					<Input
 						id="auth-password"
-						className="h-10 rounded-md text-base md:text-base"
 						name="password"
 						type="password"
 						autoComplete={
@@ -223,9 +223,9 @@ export default function LoginForm({
 	}
 
 	return (
-		<main className="mx-auto w-full max-w-md px-5 py-12 sm:py-20">
-			<div className="bg-card grid gap-6 rounded-xl border p-6 sm:p-8">
-				<h1 className="text-2xl font-semibold tracking-tight text-balance">
+		<main className="mx-auto w-full max-w-md px-4 py-12 sm:py-20">
+			<div className="border-border bg-background grid gap-6 border p-6 sm:p-8">
+				<h1 className="text-xl font-medium tracking-tight text-balance">
 					{titles[mode]}
 				</h1>
 				{loadingMethods && (
@@ -255,12 +255,7 @@ export default function LoginForm({
 						aria-busy={isSubmitting}
 					>
 						<CredentialFields mode={mode} />
-						<Button
-							type="submit"
-							size="lg"
-							className="rounded-md text-sm"
-							disabled={isSubmitting}
-						>
+						<Button type="submit" disabled={isSubmitting}>
 							{isSubmitting ? "Un momento…" : actions[mode]}
 						</Button>
 					</form>
@@ -268,7 +263,6 @@ export default function LoginForm({
 				{methods?.riot && mode === "signIn" && (
 					<Button
 						type="button"
-						size="lg"
 						variant={methods.emailPassword ? "outline" : "default"}
 						disabled={isSubmitting}
 						onClick={() => riot.mutate()}
@@ -287,12 +281,12 @@ export default function LoginForm({
 					</p>
 				)}
 				{methods?.emailPassword && (
-					<div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+					<div className="border-border text-muted-foreground flex flex-wrap gap-x-4 gap-y-2 border-t pt-4 text-sm">
 						{mode === "signIn" ? (
 							<>
 								{methods.emailSignUp && (
 									<Link
-										className="underline underline-offset-4"
+										className="hover:text-foreground underline underline-offset-4 transition-colors"
 										href="/login?view=signUp"
 									>
 										Crear cuenta
@@ -300,7 +294,7 @@ export default function LoginForm({
 								)}
 								{methods.emailRecovery && (
 									<Link
-										className="underline underline-offset-4"
+										className="hover:text-foreground underline underline-offset-4 transition-colors"
 										href="/login?view=recover"
 									>
 										Olvidé mi contraseña
@@ -308,7 +302,10 @@ export default function LoginForm({
 								)}
 							</>
 						) : (
-							<Link className="underline underline-offset-4" href="/login">
+							<Link
+								className="hover:text-foreground underline underline-offset-4 transition-colors"
+								href="/login"
+							>
 								Volver a entrar
 							</Link>
 						)}

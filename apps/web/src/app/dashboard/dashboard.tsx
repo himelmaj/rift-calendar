@@ -45,13 +45,19 @@ function RiotConnection({
 
 	if (accounts.data?.some(({ providerId }) => providerId === "riot")) {
 		return (
-			<p className="text-muted-foreground text-sm">Cuenta Riot vinculada</p>
+			<div className="border-border border-t pt-4">
+				<p className="text-muted-foreground text-sm">Cuenta Riot vinculada</p>
+			</div>
 		);
 	}
 
+	const canLink = Boolean(methods?.linkRiot && accounts.isSuccess);
+	const hasError = Boolean(failure || linkFailed);
+	if (!canLink && !hasError) return null;
+
 	return (
-		<>
-			{methods?.linkRiot && accounts.isSuccess && (
+		<div className="border-border grid gap-3 border-t pt-4">
+			{canLink && (
 				<Button
 					type="button"
 					variant="outline"
@@ -61,21 +67,21 @@ function RiotConnection({
 					{linkRiot.isPending ? "Conectando…" : "Vincular cuenta Riot"}
 				</Button>
 			)}
-			{(failure || linkFailed) && (
+			{hasError && (
 				<p role="alert" className="text-destructive text-sm">
 					{failure || "No se pudo vincular la cuenta Riot."}
 				</p>
 			)}
-		</>
+		</div>
 	);
 }
 
 export default function Dashboard({ linkFailed }: { linkFailed: boolean }) {
 	const { data: session, isPending } = authClient.useSession();
 	return (
-		<main className="mx-auto w-full max-w-md px-5 py-12 sm:py-20">
-			<div className="bg-card grid gap-5 rounded-xl border p-6 sm:p-8">
-				<h1 className="text-2xl font-semibold tracking-tight text-balance">
+		<main className="mx-auto w-full max-w-md px-4 py-12 sm:py-20">
+			<div className="border-border bg-background grid gap-6 border p-6 sm:p-8">
+				<h1 className="text-xl font-medium tracking-tight text-balance">
 					Mi cuenta
 				</h1>
 				{isPending && (
@@ -97,9 +103,14 @@ export default function Dashboard({ linkFailed }: { linkFailed: boolean }) {
 							)}
 						</div>
 						<RiotConnection userId={session.user.id} linkFailed={linkFailed} />
-						<Link href="/" className="text-sm underline underline-offset-4">
-							Volver al calendario
-						</Link>
+						<div className="border-border border-t pt-4">
+							<Link
+								href="/"
+								className="text-muted-foreground hover:text-foreground text-sm underline underline-offset-4 transition-colors"
+							>
+								Volver al calendario
+							</Link>
+						</div>
 					</>
 				)}
 			</div>
