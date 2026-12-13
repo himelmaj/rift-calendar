@@ -28,7 +28,7 @@ export default function UserMenu() {
 	const { data: editorialAccess } = useEditorialAccess(session?.user.id);
 
 	if (isPending) {
-		return <Skeleton className="h-8 w-20" />;
+		return <Skeleton className="h-9 w-24" />;
 	}
 
 	if (!session) {
@@ -37,7 +37,6 @@ export default function UserMenu() {
 				variant="outline"
 				nativeButton={false}
 				render={<Link href="/login" />}
-				className="rounded-md"
 			>
 				<UserCircleIcon data-icon="inline-start" />
 				Entrar
@@ -47,9 +46,7 @@ export default function UserMenu() {
 
 	return (
 		<DropdownMenu>
-			<DropdownMenuTrigger
-				render={<Button variant="outline" className="rounded-md" />}
-			>
+			<DropdownMenuTrigger render={<Button variant="outline" />}>
 				<UserCircleIcon data-icon="inline-start" />
 				<span className="max-w-28 truncate">{session.user.name}</span>
 			</DropdownMenuTrigger>
