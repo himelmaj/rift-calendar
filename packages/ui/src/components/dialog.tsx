@@ -3,7 +3,7 @@
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { Button } from "@clr/ui/components/button";
 import { cn } from "@clr/ui/lib/utils";
-import { XIcon } from "lucide-react";
+import { XIcon } from "@phosphor-icons/react/dist/ssr";
 import type * as React from "react";
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {

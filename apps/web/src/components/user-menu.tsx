@@ -11,7 +11,11 @@ import {
 	DropdownMenuTrigger,
 } from "@clr/ui/components/dropdown-menu";
 import { Skeleton } from "@clr/ui/components/skeleton";
-import { CircleUserRound, FileUp, LogOut } from "lucide-react";
+import {
+	FileArrowUpIcon,
+	SignOutIcon,
+	UserCircleIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -35,7 +39,7 @@ export default function UserMenu() {
 				render={<Link href="/login" />}
 				className="rounded-md"
 			>
-				<CircleUserRound data-icon="inline-start" />
+				<UserCircleIcon data-icon="inline-start" />
 				Entrar
 			</Button>
 		);
@@ -46,7 +50,7 @@ export default function UserMenu() {
 			<DropdownMenuTrigger
 				render={<Button variant="outline" className="rounded-md" />}
 			>
-				<CircleUserRound data-icon="inline-start" />
+				<UserCircleIcon data-icon="inline-start" />
 				<span className="max-w-28 truncate">{session.user.name}</span>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="end" className="min-w-40">
@@ -57,7 +61,7 @@ export default function UserMenu() {
 						nativeButton={false}
 						render={<Link href="/dashboard" />}
 					>
-						<CircleUserRound data-icon="inline-start" />
+						<UserCircleIcon data-icon="inline-start" />
 						Mi cuenta
 					</DropdownMenuItem>
 					{editorialAccess && (
@@ -65,7 +69,7 @@ export default function UserMenu() {
 							nativeButton={false}
 							render={<Link href="/admin/calendar" />}
 						>
-							<FileUp data-icon="inline-start" />
+							<FileArrowUpIcon data-icon="inline-start" />
 							Carga editorial
 						</DropdownMenuItem>
 					)}
@@ -80,7 +84,7 @@ export default function UserMenu() {
 							}
 						}}
 					>
-						<LogOut data-icon="inline-start" />
+						<SignOutIcon data-icon="inline-start" />
 						Cerrar sesión
 					</DropdownMenuItem>
 				</DropdownMenuGroup>

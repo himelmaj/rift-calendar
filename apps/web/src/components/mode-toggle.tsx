@@ -10,7 +10,7 @@ import {
 	DropdownMenuRadioItem,
 	DropdownMenuTrigger,
 } from "@clr/ui/components/dropdown-menu";
-import { Settings } from "lucide-react";
+import { GearIcon } from "@phosphor-icons/react/dist/ssr";
 import { useTheme } from "next-themes";
 
 export function ModeToggle() {
@@ -22,7 +22,7 @@ export function ModeToggle() {
 				aria-label="Configuración"
 				render={<Button variant="ghost" />}
 			>
-				<Settings data-icon="inline-start" />
+				<GearIcon data-icon="inline-start" />
 				<span className="hidden sm:inline">Configuración</span>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="end" className="min-w-36">

@@ -26,15 +26,15 @@ import {
 	SelectValue,
 } from "@clr/ui/components/select";
 import { Skeleton } from "@clr/ui/components/skeleton";
+import {
+	CaretLeftIcon,
+	CaretRightIcon,
+	FunnelIcon,
+	GlobeIcon,
+	StarIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import { useQuery } from "@tanstack/react-query";
 import type { inferRouterOutputs } from "@trpc/server";
-import {
-	ChevronLeft,
-	ChevronRight,
-	Globe2,
-	ListFilter,
-	Star,
-} from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 import {
 	calendarDays,
@@ -116,7 +116,8 @@ function TeamPicker({
 			<DialogTrigger
 				render={<Button className="rift-control" variant="outline" />}
 			>
-				<Star data-icon="inline-start" /> <span>Editar equipos seguidos</span>
+				<StarIcon data-icon="inline-start" />{" "}
+				<span>Editar equipos seguidos</span>
 				{favorites.ids.length > 0 && (
 					<span className="rift-count">{favorites.ids.length}</span>
 				)}
@@ -401,7 +402,7 @@ function CalendarToolbar({
 					aria-pressed={view === "favorites"}
 					onClick={() => setView("favorites")}
 				>
-					<Star data-icon="inline-start" /> Mis equipos
+					<StarIcon data-icon="inline-start" /> Mis equipos
 				</Button>
 			</fieldset>
 			<div className="rift-toolbar-actions">
@@ -409,7 +410,7 @@ function CalendarToolbar({
 					<PopoverTrigger
 						render={<Button className="rift-control" variant="outline" />}
 					>
-						<ListFilter data-icon="inline-start" /> Filtros
+						<FunnelIcon data-icon="inline-start" /> Filtros
 						{hasFilters && (
 							<span className="rift-filter-dot" aria-hidden="true" />
 						)}
@@ -605,7 +606,7 @@ function CalendarGrid({
 			</div>
 			<div className="rift-calendar-note">
 				<span className="rift-zone">
-					<Globe2 size={15} aria-hidden="true" />
+					<GlobeIcon size={15} aria-hidden="true" />
 					<span className="sr-only" id="zone-label">
 						Zona horaria
 					</span>
@@ -870,7 +871,7 @@ export default function Calendar({ initialDay }: { initialDay: string }) {
 							aria-label="Mes anterior"
 							onClick={() => changeMonth(-1)}
 						>
-							<ChevronLeft />
+							<CaretLeftIcon />
 						</Button>
 						<Button
 							variant="outline"
@@ -886,7 +887,7 @@ export default function Calendar({ initialDay }: { initialDay: string }) {
 							aria-label="Mes siguiente"
 							onClick={() => changeMonth(1)}
 						>
-							<ChevronRight />
+							<CaretRightIcon />
 						</Button>
 					</div>
 				</nav>

@@ -1,23 +1,6 @@
 @import "@clr/ui/globals.css";
 
 :root {
-	--background: #fff;
-	--foreground: #242424;
-	--card: #fff;
-	--card-foreground: #11152b;
-	--popover: #fff;
-	--popover-foreground: #11152b;
-	--primary: #273ecf;
-	--primary-foreground: #fff;
-	--secondary: #eef0fb;
-	--secondary-foreground: #27316d;
-	--muted: #ededea;
-	--muted-foreground: #53576b;
-	--accent: #eceeff;
-	--accent-foreground: #26369f;
-	--border: #dedede;
-	--input: #caccd7;
-	--ring: #354be3;
 	--rift-league: #273ecf;
 	--rift-international: #23776b;
 	--rift-offseason: #8a653d;
@@ -26,24 +9,6 @@
 }
 
 .dark {
-	--background: #202020;
-	--foreground: #f4f4f4;
-	--card: #272727;
-	--card-foreground: var(--foreground);
-	--popover: #303030;
-	--popover-foreground: var(--foreground);
-	--primary: #a4afff;
-	--primary-foreground: #181d36;
-	--secondary: #252934;
-	--secondary-foreground: #d7ddf1;
-	--muted: #22242b;
-	--muted-foreground: #a9aebd;
-	--accent: #272d44;
-	--accent-foreground: #e0e5ff;
-	--destructive: #ff9097;
-	--border: #4a4a4a;
-	--input: #555;
-	--ring: var(--primary);
 	--rift-league: #a4afff;
 	--rift-international: #61ccb4;
 	--rift-offseason: #e4ad70;
@@ -61,16 +26,7 @@ body {
 	width: min(100% - 3rem, 87.5rem);
 	margin-inline: auto;
 }
-.dark {
-	--primary: #a7b2ff;
-	--primary-foreground: #20233a;
-	--secondary: #333;
-	--secondary-foreground: #f0f0f0;
-	--muted: #303030;
-	--muted-foreground: #b6b6b6;
-	--accent: #393939;
-	--accent-foreground: #fff;
-}
+
 :where(a, button, input, select, [tabindex]):focus-visible {
 	outline: 2px solid var(--ring);
 	outline-offset: 2px;
@@ -263,8 +219,7 @@ body {
 	background: var(--rift-other-day);
 }
 .rift-day[data-selected="true"] {
-	background: var(--accent);
-	box-shadow: inset 0 2px var(--primary);
+	box-shadow: inset 0 0 0 2px var(--primary);
 }
 .rift-date {
 	width: 2rem;
