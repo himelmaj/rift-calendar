@@ -6,38 +6,44 @@ const publicUrl = z.url({ protocol: /^https?$/ });
 
 export const calendarDataSchema = z
 	.object({
-		teams: z.array(
-			z.object({
-				id,
-				name: displayText,
-				code: displayText.max(12),
-				region: displayText,
-				aliases: z.array(displayText).max(20).optional(),
-			}),
-		),
-		competitions: z.array(
-			z.object({
-				id,
-				name: displayText,
-				region: displayText,
-				type: z.enum(["league", "international", "offseason"]),
-				coverage: z.enum(["published", "pending"]).optional(),
-			}),
-		),
-		matches: z.array(
-			z.object({
-				id,
-				competitionId: id,
-				homeTeamId: id.nullable(),
-				awayTeamId: id.nullable(),
-				date: z.iso.date(),
-				startTime: z.iso.datetime().nullable(),
-				format: displayText.nullable(),
-				status: z.enum(["scheduled", "completed", "postponed", "cancelled"]),
-				sourceUrl: publicUrl.nullable(),
-				streamUrl: publicUrl.nullable(),
-			}),
-		),
+		teams: z
+			.array(
+				z.object({
+					id,
+					name: displayText,
+					code: displayText.max(12),
+					region: displayText,
+					aliases: z.array(displayText).max(20).optional(),
+				}),
+			)
+			.max(2_000),
+		competitions: z
+			.array(
+				z.object({
+					id,
+					name: displayText,
+					region: displayText,
+					type: z.enum(["league", "international", "offseason"]),
+					coverage: z.enum(["published", "pending"]).optional(),
+				}),
+			)
+			.max(1_000),
+		matches: z
+			.array(
+				z.object({
+					id,
+					competitionId: id,
+					homeTeamId: id.nullable(),
+					awayTeamId: id.nullable(),
+					date: z.iso.date(),
+					startTime: z.iso.datetime().nullable(),
+					format: displayText.nullable(),
+					status: z.enum(["scheduled", "completed", "postponed", "cancelled"]),
+					sourceUrl: publicUrl.nullable(),
+					streamUrl: publicUrl.nullable(),
+				}),
+			)
+			.max(20_000),
 		events: z
 			.array(
 				z.object({
@@ -49,6 +55,7 @@ export const calendarDataSchema = z
 					sourceUrl: publicUrl.nullable(),
 				}),
 			)
+			.max(5_000)
 			.default([]),
 	})
 	.superRefine(({ teams, competitions, matches, events }, context) => {

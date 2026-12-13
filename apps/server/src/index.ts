@@ -2,6 +2,7 @@ import { appRouter } from "@clr/api/routers/index";
 import { resolveAuthConfig } from "@clr/auth/config";
 import { trpcServer } from "@hono/trpc-server";
 import { Hono } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import { cors } from "hono/cors";
 
 import { createContext } from "./context";
@@ -40,9 +41,11 @@ app.route("/api/editorial", editorialAdmin);
 
 app.use(
 	"/trpc/*",
+	bodyLimit({ maxSize: 1024 * 1024 }),
 	trpcServer({
 		endpoint: "/trpc",
 		router: appRouter,
+		maxBatchSize: 10,
 		createContext: (_opts, context) => {
 			return createContext({ context });
 		},
