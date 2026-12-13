@@ -29,6 +29,7 @@ export function makeTRPCClient() {
 		links: [
 			httpBatchLink({
 				url: `${serverUrl}/trpc`,
+				maxItems: 10,
 				fetch(url, options) {
 					return fetch(url, {
 						...options,

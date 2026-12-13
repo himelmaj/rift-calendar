@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import type { CalendarData, CalendarSnapshot } from "@clr/api/calendar";
 import { createDemoCalendar, parseLiveCalendar } from "@clr/api/calendar";
 import { loadSourceSnapshot, storeSourceSnapshot } from "@clr/db/calendar";
+import { readCalendarFeed } from "./calendar-feed";
 import { ENV } from "./env.server";
 import { db } from "./services";
 
@@ -94,8 +95,7 @@ const readFeed = feed
 					redirect: "error",
 					signal: AbortSignal.timeout(5_000),
 				});
-				if (!response.ok) throw new Error("Feed unavailable");
-				return response.json();
+				return readCalendarFeed(response);
 			},
 			"API",
 			feed,
