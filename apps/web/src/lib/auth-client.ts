@@ -1,9 +1,9 @@
+import { env } from "@clr/env/client";
 import { useQuery } from "@tanstack/react-query";
 import { createAuthClient } from "better-auth/react";
 import { z } from "zod";
 
-const serverUrl = process.env.NEXT_PUBLIC_SERVER_URL?.replace(/\/$/, "");
-if (!serverUrl) throw new Error("Falta configurar NEXT_PUBLIC_SERVER_URL.");
+const serverUrl = env.NEXT_PUBLIC_SERVER_URL;
 
 export const authClient = createAuthClient({
 	baseURL: serverUrl,

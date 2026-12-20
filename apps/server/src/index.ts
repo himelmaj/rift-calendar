@@ -1,5 +1,6 @@
 import { appRouter } from "@clr/api/routers/index";
 import { resolveAuthConfig } from "@clr/auth/config";
+import { env } from "@clr/env/server";
 import { trpcServer } from "@hono/trpc-server";
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
@@ -7,13 +8,12 @@ import { cors } from "hono/cors";
 
 import { createContext } from "./context";
 import { editorialAdmin } from "./editorial-admin";
-import { ENV } from "./env.server";
 import { auth } from "./services";
 
 const app = new Hono<{
 	Bindings: { requestIP: (request: Request) => { address: string } | null };
 }>();
-const authConfig = resolveAuthConfig(ENV);
+const authConfig = resolveAuthConfig(env);
 
 app.use(
 	"/*",

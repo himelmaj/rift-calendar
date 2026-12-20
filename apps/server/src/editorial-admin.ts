@@ -1,11 +1,11 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type { CalendarData } from "@clr/api/calendar";
+import { env } from "@clr/env/server";
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { z } from "zod";
 import { refreshEditorialCalendar } from "./calendar";
 import { parseCalendarCsv, writeCalendarSnapshot } from "./calendar-csv";
-import { ENV } from "./env.server";
 import { auth } from "./services";
 
 const csv = z
@@ -24,14 +24,14 @@ const request = z.object({
 });
 
 export const editorialAdmin = new Hono();
-const editorialPath = ENV.CALENDAR_EDITORIAL_PATH;
-const editorialEmail = ENV.EDITORIAL_ADMIN_EMAIL?.trim().toLowerCase();
-const webOrigin = new URL(ENV.CORS_ORIGIN);
+const editorialPath = env.CALENDAR_EDITORIAL_PATH;
+const editorialEmail = env.EDITORIAL_ADMIN_EMAIL?.trim().toLowerCase();
+const webOrigin = new URL(env.CORS_ORIGIN);
 const localDevelopment =
-	ENV.NODE_ENV === "development" &&
+	env.NODE_ENV === "development" &&
 	["localhost", "127.0.0.1", "[::1]"].includes(webOrigin.hostname) &&
 	["localhost", "127.0.0.1", "[::1]"].includes(
-		new URL(ENV.BETTER_AUTH_URL).hostname,
+		new URL(env.BETTER_AUTH_URL).hostname,
 	);
 
 editorialAdmin.use("*", async (c, next) => {
@@ -70,7 +70,7 @@ editorialAdmin.use("*", async (c, next) => {
 editorialAdmin.get("/", (c) => c.json({ enabled: true }));
 
 function previewId(snapshot: CalendarData) {
-	return createHmac("sha256", ENV.BETTER_AUTH_SECRET)
+	return createHmac("sha256", env.BETTER_AUTH_SECRET)
 		.update("calendar-editorial-preview\0")
 		.update(JSON.stringify(snapshot))
 		.digest("hex");

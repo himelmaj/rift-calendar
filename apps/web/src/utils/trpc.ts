@@ -1,4 +1,5 @@
 import type { AppRouter } from "@clr/api/routers/index";
+import { env } from "@clr/env/client";
 import { environmentManager, QueryClient } from "@tanstack/react-query";
 import { createTRPCClient, httpBatchLink } from "@trpc/client";
 import { createTRPCContext } from "@trpc/tanstack-react-query";
@@ -22,13 +23,10 @@ export function getQueryClient() {
 }
 
 export function makeTRPCClient() {
-	const serverUrl = process.env.NEXT_PUBLIC_SERVER_URL?.replace(/\/$/, "");
-	if (!serverUrl) throw new Error("Falta configurar NEXT_PUBLIC_SERVER_URL.");
-
 	return createTRPCClient<AppRouter>({
 		links: [
 			httpBatchLink({
-				url: `${serverUrl}/trpc`,
+				url: `${env.NEXT_PUBLIC_SERVER_URL}/trpc`,
 				maxItems: 10,
 				fetch(url, options) {
 					return fetch(url, {

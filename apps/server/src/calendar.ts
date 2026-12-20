@@ -4,8 +4,8 @@ import { resolve } from "node:path";
 import type { CalendarData, CalendarSnapshot } from "@clr/api/calendar";
 import { createDemoCalendar, parseLiveCalendar } from "@clr/api/calendar";
 import { loadSourceSnapshot, storeSourceSnapshot } from "@clr/db/calendar";
+import { env } from "@clr/env/server";
 import { readCalendarFeed } from "./calendar-feed";
-import { ENV } from "./env.server";
 import { db } from "./services";
 
 const refreshInterval = 60_000;
@@ -18,7 +18,7 @@ function createSource(
 	const sourceKey = createHash("sha256")
 		.update(JSON.stringify([label, location]))
 		.digest("hex");
-	const persist = ENV.CALENDAR_PERSISTENCE === "postgres";
+	const persist = env.CALENDAR_PERSISTENCE === "postgres";
 	let latest: CalendarData | undefined;
 	let refreshAfter = 0;
 	let pending: Promise<CalendarData | undefined> | undefined;
@@ -84,12 +84,12 @@ function combine<T extends { id: string }>(remote: T[], editorial: T[]): T[] {
 	];
 }
 
-const feed = ENV.CALENDAR_FEED_URL;
-const editorialPath = ENV.CALENDAR_EDITORIAL_PATH;
+const feed = env.CALENDAR_FEED_URL;
+const editorialPath = env.CALENDAR_EDITORIAL_PATH;
 const readFeed = feed
 	? createSource(
 			async () => {
-				const token = ENV.CALENDAR_FEED_TOKEN;
+				const token = env.CALENDAR_FEED_TOKEN;
 				const response = await fetch(feed, {
 					headers: token ? { Authorization: `Bearer ${token}` } : undefined,
 					redirect: "error",
