@@ -65,8 +65,10 @@ El inicio de sesión se gestiona únicamente mediante OAuth con Discord.
 ## Verificación
 
 ```powershell
+bun run check:ci
 bun run check-types
+bun run test
 bun run build
-bunx biome check apps/web/src/components/calendar.tsx apps/web/src/lib/calendar-dates.ts apps/web/src/lib/use-favorites.ts apps/server/src/calendar.ts packages/api/src/routers/calendar.ts
-npx react-doctor@latest apps/web --no-telemetry
 ```
+
+GitHub Actions ejecuta estas mismas comprobaciones en cada pull request y en cada cambio sobre `master`. En CI, la compilación web emplea una fuente variable con licencia OFL de sustitución y el trabajo de integración aplica las migraciones de Drizzle y ejecuta las pruebas de favoritos contra PostgreSQL definiendo `FAVORITES_TEST_DATABASE_URL`.
