@@ -38,7 +38,9 @@
 		"db:generate": "turbo run db:generate -F @clr/db --",
 		"db:migrate": "turbo run db:migrate -F @clr/db --",
 		"auth:generate": "cd apps/server && bun run auth:generate",
-		"check": "biome check --write ."
+		"check": "biome check --write .",
+		"check:ci": "biome ci .",
+		"test": "bun test"
 	},
 	"dependencies": {
 		"zod": "catalog:"
@@ -46,6 +48,7 @@
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.10",
 		"@clr/config": "workspace:*",
+		"@fontsource-variable/inter": "^5.3.2",
 		"@types/bun": "catalog:",
 		"turbo": "^2.11.14",
 		"typescript": "catalog:"
