@@ -2,8 +2,8 @@ import { mock } from "bun:test";
 
 export const testWebOrigin = "http://localhost:3001";
 
-mock.module("../src/env.server", () => ({
-	ENV: {
+mock.module("@clr/env/server", () => ({
+	env: {
 		NODE_ENV: "test",
 		BETTER_AUTH_SECRET: "fixture-only-secret-at-least-thirty-two-characters",
 		BETTER_AUTH_URL: "http://localhost:3000",
