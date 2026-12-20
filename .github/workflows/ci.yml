@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  TURBO_TELEMETRY_DISABLED: "1"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  checks:
+    name: Lint, tipos y tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - run: bun run check:ci
+      - run: bun run check-types
+      - run: bun run test
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: Fuente OFL de sustitución
+        run: cp node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2 apps/web/src/app/ABCArealSuperfamilyVariable.woff2
+      - run: bun run build
+        env:
+          NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+
+  integration:
+    name: Integración con PostgreSQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
+        env:
+          POSTGRES_DB: security_regression
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d security_regression"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 15
+    env:
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/security_regression
+      FAVORITES_TEST_DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/security_regression
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: Aplicar migraciones
+        working-directory: packages/db
+        run: bun x drizzle-kit migrate
+      - name: Test de favoritos
+        run: bun test packages/db/tests
