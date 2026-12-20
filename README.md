@@ -31,7 +31,7 @@ bun run dev
 
 Abre [Rift Calendar](http://localhost:3001). El backend escucha en el puerto 3000 y PostgreSQL se publica únicamente en el puerto local 55432. El calendario de demostración y los favoritos de invitado funcionan aunque PostgreSQL esté detenido, con la configuración del servidor cargada. El registro y la sincronización de cuenta sí consultan la base de datos.
 
-`AUTH_MODE=email` habilita el acceso temporal por correo y contraseña. En local puedes registrar una cuenta sin configurar el envío de correo. Para producción, configura HTTPS, `AUTH_EMAIL_FROM` y `AUTH_EMAIL_API_KEY` de Resend para verificación y recuperación.
+El acceso a cuentas funciona mediante OAuth con Discord. Para habilitar el inicio de sesión en local, configura `DISCORD_CLIENT_ID` y `DISCORD_CLIENT_SECRET` en `apps/server/.env` y registra `http://localhost:3000/api/auth/callback/discord` como URL de redirección en el portal de desarrolladores de Discord.
 
 ## Programación real
 
@@ -55,15 +55,12 @@ Para importar desde la web, configura `CALENDAR_EDITORIAL_PATH=./data/calendar.j
 
 Una importación inválida conserva el archivo publicado. Por defecto, PostgreSQL mantiene la última versión válida de cada fuente, incluso después de reiniciar el servidor. Usa `CALENDAR_PERSISTENCE=memory` si la instancia debe conservarla solo durante el proceso en ejecución. La cobertura global de lanzamiento requiere verificar el inventario de ligas y conseguir fuentes autorizadas para cada competición.
 
-## Paso a Riot Sign On
+## Autenticación OAuth
 
-1. Solicita aprobación a Riot y registra la URL de retorno `<origen-del-backend>/api/auth/callback/riot`. Configura `RIOT_CLIENT_ID`, `RIOT_CLIENT_SECRET` y `RIOT_OIDC_DISCOVERY_URL` según la información del cliente aprobado. Verifica los datos de perfil y el inicio de sesión en un entorno de prueba antes de habilitar el proveedor.
-2. Usa `AUTH_MODE=link-riot` y anuncia la fecha de cambio. Los usuarios existentes entran con su contraseña y vinculan Riot desde su cuenta. Al vincular conservan su usuario y sus favoritos.
-3. En la fecha anunciada, detén el backend, configura `AUTH_MODE=riot` y ejecuta el corte. El comando revoca todas las sesiones y elimina las credenciales de contraseña. Reinicia el servidor y comprueba el acceso exclusivo con Riot. Las cuentas sin vincular dejan de poder acceder en ese momento.
+El inicio de sesión se gestiona únicamente mediante OAuth con Discord.
 
-```powershell
-bun --filter server auth:riot-cutover --confirm
-```
+1. Crea una aplicación en el portal de desarrolladores de Discord y añade la URL de redirección `<origen-del-backend>/api/auth/callback/discord` (`http://localhost:3000/api/auth/callback/discord` en desarrollo local).
+2. Define `DISCORD_CLIENT_ID` y `DISCORD_CLIENT_SECRET` en `apps/server/.env`.
 
 ## Verificación
 

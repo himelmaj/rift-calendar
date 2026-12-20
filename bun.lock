@@ -93,7 +93,6 @@
         "@clr/db": "workspace:*",
         "better-auth": "catalog:",
         "drizzle-orm": "catalog:",
-        "zod": "catalog:",
       },
       "devDependencies": {
         "@clr/config": "workspace:*",

@@ -1,79 +1,60 @@
-import { z } from "zod";
-
-export type AuthMode = "email" | "link-riot" | "riot";
-
 export type AuthConfig = {
 	NODE_ENV?: "development" | "production" | "test";
 	BETTER_AUTH_URL: string;
 	BETTER_AUTH_SECRET: string;
 	CORS_ORIGIN: string;
-	AUTH_MODE?: AuthMode;
-	AUTH_EMAIL_FROM?: string;
-	AUTH_EMAIL_API_KEY?: string;
-	RIOT_CLIENT_ID?: string;
-	RIOT_CLIENT_SECRET?: string;
-	RIOT_OIDC_DISCOVERY_URL?: string;
+	DISCORD_CLIENT_ID?: string;
+	DISCORD_CLIENT_SECRET?: string;
 };
 
-const riotConfig = z.object({
-	clientId: z.string().min(1),
-	clientSecret: z.string().min(1),
-	discoveryUrl: z.url(),
-});
+function readOrigin(env: AuthConfig, key: "BETTER_AUTH_URL" | "CORS_ORIGIN") {
+	const url = URL.parse(env[key]);
+	if (
+		!url ||
+		!["https:", "http:"].includes(url.protocol) ||
+		url.hostname.includes("*") ||
+		url.href !== `${url.origin}/`
+	) {
+		throw new Error(`${key} must be a single HTTP or HTTPS origin.`);
+	}
+	return url;
+}
 
 export function resolveAuthConfig(env: AuthConfig) {
-	const mode = env.AUTH_MODE ?? "email";
-	const emailPassword = mode !== "riot";
-	const emailConfigured = Boolean(
-		env.AUTH_EMAIL_FROM && env.AUTH_EMAIL_API_KEY,
-	);
-	const secure = new URL(env.BETTER_AUTH_URL).protocol === "https:";
+	const authURL = readOrigin(env, "BETTER_AUTH_URL");
+	const webURL = readOrigin(env, "CORS_ORIGIN");
+	const secure = authURL.protocol === "https:";
 	const isProduction = env.NODE_ENV === "production";
 
-	if (
-		isProduction &&
-		(!secure || new URL(env.CORS_ORIGIN).protocol !== "https:")
-	) {
+	if (isProduction && (!secure || webURL.protocol !== "https:")) {
 		throw new Error("Production authentication requires HTTPS origins.");
 	}
-	if (isProduction && emailPassword && !emailConfigured) {
+
+	const clientId = env.DISCORD_CLIENT_ID?.trim() ?? "";
+	const clientSecret = env.DISCORD_CLIENT_SECRET?.trim() ?? "";
+
+	if (Boolean(clientId) !== Boolean(clientSecret)) {
 		throw new Error(
-			"Configure AUTH_EMAIL_FROM and AUTH_EMAIL_API_KEY for email authentication.",
+			"Configure both DISCORD_CLIENT_ID and DISCORD_CLIENT_SECRET.",
 		);
 	}
 
-	let riot: z.infer<typeof riotConfig> | undefined;
-	if (mode !== "email") {
-		const result = riotConfig.safeParse({
-			clientId: env.RIOT_CLIENT_ID,
-			clientSecret: env.RIOT_CLIENT_SECRET,
-			discoveryUrl: env.RIOT_OIDC_DISCOVERY_URL,
-		});
-		if (!result.success) {
-			throw new Error(
-				"Configure RIOT_CLIENT_ID, RIOT_CLIENT_SECRET and RIOT_OIDC_DISCOVERY_URL.",
-			);
-		}
+	const discord =
+		clientId && clientSecret ? { clientId, clientSecret } : undefined;
 
-		riot = result.data;
-		const discoveryUrl = new URL(riot.discoveryUrl);
-		const testLoopback =
-			env.NODE_ENV === "test" && discoveryUrl.hostname === "127.0.0.1";
-		if (discoveryUrl.protocol !== "https:" && !testLoopback) {
-			throw new Error("Riot OpenID discovery must use HTTPS.");
-		}
+	if (isProduction && !discord) {
+		throw new Error(
+			"Configure DISCORD_CLIENT_ID and DISCORD_CLIENT_SECRET for production authentication.",
+		);
 	}
 
 	return {
-		mode,
+		baseURL: authURL.origin,
+		corsOrigin: webURL.origin,
 		secure,
-		riot,
+		socialProviders: discord ? { discord } : {},
 		methods: {
-			emailPassword,
-			emailSignUp: mode === "email",
-			emailRecovery: emailPassword && emailConfigured,
-			riot: mode === "riot",
-			linkRiot: mode === "link-riot",
+			discord: Boolean(discord),
 		},
 	};
 }
