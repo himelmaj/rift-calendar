@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { type AuthConfig, resolveAuthConfig } from "./config";
+import { type AuthConfig, resolveAuthConfig } from "../src/config";
 
 const baseConfig: AuthConfig = {
 	NODE_ENV: "development",
