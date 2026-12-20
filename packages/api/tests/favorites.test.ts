@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
 import { FavoriteLimitError } from "@clr/db/favorites";
-import { createDemoCalendar } from "../calendar";
-import type { Context } from "../context";
-import { favoritesRouter } from "./favorites";
+import { createDemoCalendar } from "../src/calendar";
+import type { Context } from "../src/context";
+import { favoritesRouter } from "../src/routers/favorites";
 
 test("unknown team IDs are rejected before database access", async () => {
 	const ctx = {

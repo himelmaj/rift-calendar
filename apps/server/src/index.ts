@@ -13,11 +13,12 @@ import { auth } from "./services";
 const app = new Hono<{
 	Bindings: { requestIP: (request: Request) => { address: string } | null };
 }>();
+const authConfig = resolveAuthConfig(ENV);
 
 app.use(
 	"/*",
 	cors({
-		origin: ENV.CORS_ORIGIN,
+		origin: authConfig.corsOrigin,
 		allowMethods: ["GET", "POST", "OPTIONS"],
 		allowHeaders: ["Content-Type", "Authorization"],
 		credentials: true,
@@ -26,7 +27,7 @@ app.use(
 
 app.get("/api/auth/methods", (c) => {
 	c.header("Cache-Control", "no-store");
-	return c.json(resolveAuthConfig(ENV).methods);
+	return c.json(authConfig.methods);
 });
 
 app.on(["POST", "GET"], "/api/auth/*", (c) => {

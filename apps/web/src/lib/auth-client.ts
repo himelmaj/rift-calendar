@@ -28,11 +28,7 @@ export function useEditorialAccess(userId: string | undefined) {
 }
 
 const authMethods = z.object({
-	emailPassword: z.boolean(),
-	emailSignUp: z.boolean(),
-	riot: z.boolean(),
-	linkRiot: z.boolean(),
-	emailRecovery: z.boolean(),
+	discord: z.boolean(),
 });
 
 export function useAuthMethods() {

@@ -1,18 +1,5 @@
-import { expect, mock, test } from "bun:test";
-
-mock.module("./env.server", () => ({
-	ENV: {
-		NODE_ENV: "test",
-		BETTER_AUTH_SECRET: "fixture-only-secret-at-least-thirty-two-characters",
-		BETTER_AUTH_URL: "http://localhost:3000",
-		CORS_ORIGIN: "http://localhost:3001",
-		DATABASE_URL: "postgresql://fixture:fixture@127.0.0.1:1/fixture",
-		AUTH_MODE: "email",
-		CALENDAR_PERSISTENCE: "memory",
-	},
-}));
-
-const { default: app } = await import("./index");
+import { expect, test } from "bun:test";
+import { app } from "./app";
 
 test("public calendar stays available and private routes require a session", async () => {
 	expect((await app.request("/")).status).toBe(200);

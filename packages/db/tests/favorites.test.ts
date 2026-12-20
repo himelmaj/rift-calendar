@@ -14,9 +14,9 @@ import {
 	maxFavorites,
 	mergeFavorites,
 	setFavorite,
-} from "./favorites";
-import { createDb } from "./index";
-import { favoriteTeam } from "./schema/favorites";
+} from "../src/favorites";
+import { createDb } from "../src/index";
+import { favoriteTeam } from "../src/schema/favorites";
 
 const databaseUrl = process.env.FAVORITES_TEST_DATABASE_URL;
 const integration = databaseUrl ? describe : describe.skip;

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { calendarDataSchema, createDemoCalendar } from "./calendar";
+import { calendarDataSchema, createDemoCalendar } from "../src/calendar";
 
 test("demo calendar remains valid and oversized collections are rejected", () => {
 	const calendar = createDemoCalendar();

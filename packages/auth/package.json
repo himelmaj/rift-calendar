@@ -9,12 +9,11 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "@better-auth/core": "1.7.30",
-    "@better-auth/drizzle-adapter": "1.7.30",
+    "@better-auth/core": "1.7.31",
+    "@better-auth/drizzle-adapter": "1.7.31",
     "@clr/db": "workspace:*",
     "better-auth": "catalog:",
-    "drizzle-orm": "catalog:",
-    "zod": "catalog:"
+    "drizzle-orm": "catalog:"
   },
   "devDependencies": {
     "@clr/config": "workspace:*",

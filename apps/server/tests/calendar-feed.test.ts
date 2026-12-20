@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { maxFeedBytes, readCalendarFeed } from "./calendar-feed";
+import { maxFeedBytes, readCalendarFeed } from "../src/calendar-feed";
 
 describe("calendar feed byte limit", () => {
 	test("reads UTF-8 JSON across chunks without relying on Content-Length", async () => {

@@ -9,15 +9,8 @@ export const metadata: Metadata = {
 export default async function LoginPage({
 	searchParams,
 }: {
-	searchParams: Promise<{ view?: string; token?: string; error?: string }>;
+	searchParams: Promise<{ error?: string }>;
 }) {
-	const { view, token, error } = await searchParams;
-	return (
-		<LoginForm
-			key={view ?? "signIn"}
-			view={view}
-			token={token}
-			callbackFailed={typeof error === "string"}
-		/>
-	);
+	const { error } = await searchParams;
+	return <LoginForm callbackFailed={typeof error === "string"} />;
 }
