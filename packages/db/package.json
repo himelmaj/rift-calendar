@@ -1,28 +1,28 @@
 {
-  "name": "@clr/db",
-  "type": "module",
-  "exports": {
-    ".": "./src/index.ts",
-    "./*": "./src/*.ts"
-  },
-  "scripts": {
-    "check-types": "tsc --noEmit",
-    "db:push": "bun --env-file=../../apps/server/.env drizzle-kit push",
-    "db:generate": "bun --env-file=../../apps/server/.env drizzle-kit generate",
-    "db:migrate:deploy": "bun --env-file=../../apps/server/.env drizzle-kit migrate",
-    "db:studio": "bun --env-file=../../apps/server/.env drizzle-kit studio",
-    "db:migrate": "bun --env-file=../../apps/server/.env drizzle-kit migrate"
-  },
-  "dependencies": {
-    "@clr/env": "workspace:*",
-    "drizzle-orm": "catalog:",
-    "pg": "^8.23.1",
-    "zod": "catalog:"
-  },
-  "devDependencies": {
-    "@clr/config": "workspace:*",
-    "@types/pg": "^8.23.1",
-    "drizzle-kit": "1.0.0-rc.6",
-    "typescript": "catalog:"
-  }
+	"name": "@clr/db",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./*": "./src/*.ts"
+	},
+	"scripts": {
+		"check-types": "tsc --noEmit",
+		"db:push": "bun --env-file=../../apps/server/.env drizzle-kit push",
+		"db:generate": "bun --env-file=../../apps/server/.env drizzle-kit generate",
+		"db:migrate:deploy": "bun --env-file=../../apps/server/.env drizzle-kit migrate",
+		"db:studio": "bun --env-file=../../apps/server/.env drizzle-kit studio",
+		"db:migrate": "bun --env-file=../../apps/server/.env drizzle-kit migrate"
+	},
+	"dependencies": {
+		"@clr/env": "workspace:*",
+		"drizzle-orm": "catalog:",
+		"pg": "^8.23.1",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@clr/config": "workspace:*",
+		"@types/pg": "^8.23.1",
+		"drizzle-kit": "1.0.0-rc.6",
+		"typescript": "catalog:"
+	}
 }

@@ -37,12 +37,12 @@ El acceso a cuentas funciona mediante OAuth con Discord. Para habilitar el inici
 
 El calendario carga datos de demostración cuando las fuentes están desactivadas. Para conectar una fuente de programación autorizada, configura `CALENDAR_FEED_URL` y, si corresponde, `CALENDAR_FEED_TOKEN`. La API externa debe devolver el mismo esquema JSON normalizado que produce el importador editorial. Para publicar un CSV desde la terminal, usa estos tres archivos dentro de un directorio.
 
-| Archivo | Cabecera |
-| --- | --- |
-| `teams.csv` | `id,name,code,region` |
-| `competitions.csv` | `id,name,region,type` |
-| `matches.csv` | `id,competitionId,homeTeamId,awayTeamId,date,startTime,format,status,sourceUrl,streamUrl` |
-| `events.csv` (opcional) | `id,competitionId,name,startDate,endDate,sourceUrl` |
+| Archivo                 | Cabecera                                                                                  |
+| ----------------------- | ----------------------------------------------------------------------------------------- |
+| `teams.csv`             | `id,name,code,region`                                                                     |
+| `competitions.csv`      | `id,name,region,type`                                                                     |
+| `matches.csv`           | `id,competitionId,homeTeamId,awayTeamId,date,startTime,format,status,sourceUrl,streamUrl` |
+| `events.csv` (opcional) | `id,competitionId,name,startDate,endDate,sourceUrl`                                       |
 
 `type` admite `league`, `international` y `offseason`. `status` admite `scheduled`, `completed`, `postponed` y `cancelled`. Usa `AAAA-MM-DD` para el día de origen y una marca ISO en UTC terminada en `Z` para las horas confirmadas. Deja en blanco el horario, rival, formato o stream si falta ese dato. Cada serie y evento publicados requieren una URL de origen. Usa el mismo ID para corregir o aplazar una serie. En `teams.csv` puedes añadir `aliases` como última columna y separar los alias con `|`.
 
@@ -65,8 +65,10 @@ El inicio de sesión se gestiona únicamente mediante OAuth con Discord.
 ## Verificación
 
 ```powershell
+bun run check:ci
 bun run check-types
+bun run test
 bun run build
-bunx biome check apps/web/src/components/calendar.tsx apps/web/src/lib/calendar-dates.ts apps/web/src/lib/use-favorites.ts apps/server/src/calendar.ts packages/api/src/routers/calendar.ts
-npx react-doctor@latest apps/web --no-telemetry
 ```
+
+GitHub Actions ejecuta estas mismas comprobaciones en cada pull request y en cada cambio sobre `master`. En CI, la compilación web emplea una fuente variable con licencia OFL de sustitución y el trabajo de integración aplica las migraciones de Drizzle y ejecuta las pruebas de favoritos contra PostgreSQL definiendo `FAVORITES_TEST_DATABASE_URL`.
