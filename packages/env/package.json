@@ -1,0 +1,21 @@
+{
+	"name": "@clr/env",
+	"type": "module",
+	"exports": {
+		"./client": "./src/client.ts",
+		"./db": "./src/db.ts",
+		"./server": "./src/server.ts"
+	},
+	"scripts": {
+		"check-types": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@t3-oss/env-core": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@clr/config": "workspace:*",
+		"@types/bun": "catalog:",
+		"typescript": "catalog:"
+	}
+}
